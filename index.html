@@ -39,7 +39,7 @@ footer{background:#0b3a20;color:#e5f2e9;text-align:center;padding:20px 12px;marg
 <div id="catsBox"><h2>اپنا مطلوبہ ہنرمند منتخب کریں</h2><div class="cats" id="cats"></div></div>
 <div id="out" hidden><button class="back" id="back">← تمام پیشے</button><h2 id="ttl"></h2><div class="grid" id="list"></div><div class="empty" id="empty" hidden></div></div>
 </main>
-<footer>اتحاد ٹاؤن ہنرمند افراد ڈائریکٹری — اتحاد ٹاؤن، UC-2، کراچی<br>یہ ایک مفت کمیونٹی خدمت ہے۔ ہنرمند کی سروس کے معیار کی ذمہ داری ڈائریکٹری پر نہیں۔ معلومات ہنرمند کی اجازت سے شائع کی جاتی ہیں؛ درستی یا حذف کروانے کے لیے <a href="https://www.facebook.com/share/1JvmwsqCyj/" target="_blank" rel="noopener">ہمارا فیس بک پیج</a> · <a id="ft" href="#" target="_blank" rel="noopener">واٹس ایپ پر رابطہ کریں</a>۔</footer>
+<footer>اتحاد ٹاؤن ہنرمند افراد ڈائریکٹری — اتحاد ٹاؤن، UC-2، کراچی<br>یہ ایک مفت کمیونٹی خدمت ہے۔ ہنرمند کی سروس کے معیار کی ذمہ داری ڈائریکٹری پر نہیں۔ معلومات ہنرمند کی اجازت سے شائع کی جاتی ہیں؛ درستی یا حذف کروانے کے لیے <a href="https://www.facebook.com/share/1JvmwsqCyj/" target="_blank" rel="noopener">ہمارا فیس بک پیج</a> · <a id="ft" href="#" target="_blank" rel="noopener">واٹس ایپ پر رابطہ کریں</a>۔<div id="vcBox" hidden style="margin-top:10px;opacity:.9">👁 اب تک وزیٹرز: <b id="vc" dir="ltr">—</b></div></footer>
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="ہنرمند رجسٹریشن"><div class="box">
 <button class="x" id="popX" aria-label="بند کریں">×</button><div class="ico">🛠️</div>
 <p>اگر آپ ہنرمند ہیں تو رجسٹریشن کا بٹن دبائیں۔ اس کے کوئی چارجز نہیں۔</p>
@@ -137,4 +137,11 @@ $("popX").onclick=shut;$("popLater").onclick=shut;$("popGo").addEventListener("c
 pop.onclick=e=>{if(e.target===pop)shut()};document.addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
 let seen=false;try{seen=!!sessionStorage.getItem("popSeen")}catch(e){}
 if(!seen)setTimeout(()=>pop.classList.add("on"),600)})();
+(()=>{/* وزیٹر کاؤنٹر: ہر فون ایک بار گنا جاتا ہے */
+const BASE="https://api.counterapi.dev/v1/ittehad-town-skilled-directory-uc2/visitors";
+const box=$("vcBox"),vc=$("vc");
+const put=n=>{vc.textContent=Number(n).toLocaleString("en");box.hidden=false;try{localStorage.setItem("vcLast",n)}catch(e){}};
+let last=null,done=false;try{last=localStorage.getItem("vcLast");done=!!localStorage.getItem("vcCounted")}catch(e){}
+if(last)put(last);
+fetch(BASE+(done?"":"/up")).then(r=>r.json()).then(d=>{if(d&&typeof d.count==="number"){put(d.count);if(!done)try{localStorage.setItem("vcCounted","1")}catch(e){}}}).catch(()=>{})})();
 </script></body></html>
